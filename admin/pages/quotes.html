@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Quotes</title>
+  <link rel="stylesheet" href="/frontend/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><h2><i class="fas fa-crown"></i> Admin Panel</h2><div class="sub">NexGrowth Digital Agency</div></div>
+    <ul>
+      <li><a href="../dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+      <li><a href="leads.html"><i class="fas fa-users"></i> Leads <span class="notif-badge" id="leadsBadge"></span></a></li>
+      <li><a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a></li>
+      <li><a href="portfolio.html"><i class="fas fa-images"></i> Portfolio</a></li>
+      <li><a href="testimonials.html"><i class="fas fa-comment-dots"></i> Testimonials</a></li>
+      <li><a href="case-studies.html"><i class="fas fa-briefcase"></i> Case Studies</a></li>
+      <li><a href="blogs.html"><i class="fas fa-blog"></i> Blogs</a></li>
+      <li class="active"><a href="quotes.html"><i class="fas fa-quote-right"></i> Quotes <span class="notif-badge" id="quotesBadge"></span></a></li>
+      <li><a href="notifications.html"><i class="fas fa-bell"></i> Notifications <span class="notif-badge" id="sidebarBadge"></span></a></li>
+    </ul>
+    <div class="sidebar-footer">v2.0 &bull; NexGrowth</div>
+  </aside>
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <nav class="top-navbar">
+    <div class="nav-left"><button id="menuToggle" class="menu-btn"><i class="fas fa-bars"></i></button><div class="logo-text"><span class="nex">NEX</span><span class="growth">GROWTH</span><div class="sub-text">DIGITAL AGENCY</div></div></div>
+    <div class="nav-right"><div class="nav-notif-wrap"><a href="notifications.html"><i class="fas fa-bell"></i></a><span class="nav-notif-badge" id="notifNavBadge"></span></div><span class="admin-badge"><i class="fas fa-user-shield"></i> Admin</span><button class="btn btn-sm btn-danger" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
+  </nav>
+
+  <main class="main-content">
+    <section class="content-section active">
+      <div class="section-header">
+        <h2><i class="fas fa-quote-right"></i> Quote Requests</h2>
+      </div>
+      <div class="card"><div class="card-body" style="padding:0;"><div style="overflow-x:auto;">
+        <table><thead><tr><th>Client</th><th>Email</th><th>Service</th><th>Business</th><th>Budget</th><th>Est. Cost</th><th>Date</th><th>Actions</th></tr></thead><tbody id="quotesBody"></tbody></table>
+      </div></div></div>
+    </section>
+  </main>
+
+  <!-- Quote Details + Send Proposal Modal -->
+  <div id="proposalModal" class="modal">
+    <div class="modal-content" style="max-width:650px;">
+      <span class="close" onclick="closeProposalModal()">&times;</span>
+      <h3><i class="fas fa-file-invoice" style="color:#1565c0;margin-right:8px;"></i>Quote Details & Proposal</h3>
+
+      <!-- Client Info -->
+      <div class="lead-detail-grid" id="proposalClientInfo"></div>
+
+      <!-- Quote Breakdown -->
+      <div style="margin:1.2rem 0;">
+        <label style="font-weight:600;font-size:0.85rem;color:#334155;display:block;margin-bottom:0.5rem;">
+          <i class="fas fa-receipt" style="color:#64748b;margin-right:4px;"></i>Quote Breakdown
+        </label>
+        <div id="proposalBreakdown" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:1rem;font-size:0.85rem;color:#475569;line-height:1.8;"></div>
+      </div>
+
+      <!-- Email Subject -->
+      <div class="form-group" style="margin:1.2rem 0 0.8rem;">
+        <label style="font-weight:600;font-size:0.85rem;color:#334155;">Email Subject</label>
+        <input type="text" id="proposalSubject" style="width:100%;padding:0.6rem 0.8rem;border:1px solid #e2e8f0;border-radius:8px;font-size:0.9rem;">
+      </div>
+
+      <!-- Email Body -->
+      <div class="form-group" style="margin:0;">
+        <label style="font-weight:600;font-size:0.85rem;color:#334155;display:flex;align-items:center;gap:4px;">
+          <i class="fas fa-envelope" style="color:#64748b;"></i>Proposal Email
+        </label>
+        <p style="font-size:0.78rem;color:#94a3b8;margin:0.2rem 0 0.5rem;">Edit the proposal below before sending. All details are pre-filled from the client's quote.</p>
+        <textarea id="proposalBody" rows="14" style="width:100%;padding:0.8rem;border:1px solid #e2e8f0;border-radius:8px;font-size:0.85rem;line-height:1.6;resize:vertical;font-family:inherit;"></textarea>
+      </div>
+
+      <!-- Actions -->
+      <div style="display:flex;gap:0.8rem;margin-top:1.2rem;">
+        <button class="btn" id="sendProposalBtn" onclick="sendProposal()"><i class="fas fa-paper-plane"></i> Send Proposal</button>
+        <button class="btn" style="background:#6c757d;" onclick="closeProposalModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/admin/js/admin-commen.js"></script>
+  <script src="/admin/js/quotes-admin.js"></script>
+  <script>
+    (function() {
+      var BASE = 'http://localhost:5000';
+      function pollAll() {
+        try {
+          var t = localStorage.getItem('adminToken');
+          if (!t) return;
+          var h = { 'Authorization': 'Bearer ' + t };
+          // Notifications
+          fetch(BASE + '/api/notifications/unread-count', { headers: h })
+            .then(function(r) { return r.json(); }).then(function(d) {
+              var sb = document.getElementById('sidebarBadge');
+              var nb = document.getElementById('notifNavBadge');
+              if (d.success && d.count > 0) {
+                if (sb) { sb.textContent = d.count; sb.style.display = 'inline'; }
+                if (nb) { nb.textContent = d.count; nb.style.display = 'inline'; }
+              } else {
+                if (sb) sb.style.display = 'none';
+                if (nb) nb.style.display = 'none';
+              }
+            }).catch(function(){});
+          // Leads
+          fetch(BASE + '/api/leads/count', { headers: h })
+            .then(function(r) { return r.json(); }).then(function(d) {
+              var lb = document.getElementById('leadsBadge');
+              if (lb && d.success && d.unread > 0) { lb.textContent = d.unread; lb.style.display = 'inline'; }
+              else if (lb) lb.style.display = 'none';
+            }).catch(function(){});
+          // Quotes
+          fetch(BASE + '/api/quote-requests/count', { headers: h })
+            .then(function(r) { return r.json(); }).then(function(d) {
+              var qb = document.getElementById('quotesBadge');
+              if (qb && d.success && d.unread > 0) { qb.textContent = d.unread; qb.style.display = 'inline'; }
+              else if (qb) qb.style.display = 'none';
+            }).catch(function(){});
+        } catch(e) {}
+      }
+      pollAll();
+      setInterval(pollAll, 30000);
+    })();
+  </script>
+</body>
+</html>

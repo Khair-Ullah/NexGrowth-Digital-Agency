@@ -1,0 +1,21 @@
+{
+  "users": [
+    { "email": "admin@nexgrowth.com", "password": "$2a$10$..." }
+  ],
+  "services": [
+    { "title": "SEO", "slug": "seo", "description": "Boost your rankings." },
+    { "title": "Web Development", "slug": "web-development", "description": "Custom websites." }
+  ],
+  "portfolio": [
+    { "title": "E-commerce Store", "clientName": "ABC Retail", "industry": "Retail", "category": "Web Design" }
+  ],
+  "testimonials": [
+    { "clientName": "John Doe", "company": "TechStart", "feedback": "Amazing results!", "rating": 5 }
+  ],
+  "blogs": [
+    { "title": "SEO Tips", "slug": "seo-tips", "excerpt": "Top 10 SEO tips.", "content": "Full content here..." }
+  ],
+  "caseStudies": [
+    { "title": "How we boosted traffic by 300%", "client": "XYZ Corp", "industry": "E-commerce", "problem": "Low traffic", "strategy": "SEO + Content", "results": "Traffic +300%" }
+  ]
+}

@@ -1,0 +1,128 @@
+/* ===== PROFILE CARD SECTION CONTAINER ===== */
+.profile-card-section {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 60px;
+  padding: 40px 20px; /* Breathing room from other sections */
+  background: transparent;
+}
+
+/* ===== BACKGROUND WRAPPER ===== */
+.background-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 440px;  /* Narrower than the card sits perfectly */
+  flex-shrink: 0;
+  border-radius: 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.04);
+}
+
+/* ===== BACKGROUND ART LAYER ===== */
+.bg-layer {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  border-radius: 40px;
+  overflow: hidden; /* Keeps blobs nicely inside the rounded corners */
+  background: #9fdef1;
+}
+
+.blob-top { 
+  position: absolute; top: -150px; left: -80px; width: 350px; height: 350px; 
+  background: #dbeafe; border-radius: 50%; opacity: 0.6; 
+}
+.blob-bottom-left { 
+  position: absolute; bottom: -140px; left: -70px; width: 380px; height: 380px; 
+  background: #dbeafe; border-radius: 50%; opacity: 0.5; 
+}
+.blob-bottom-right { 
+  position: absolute; bottom: -100px; right: -80px; width: 400px; height: 400px; 
+  background: linear-gradient(135deg, #3b82f6, #22d3ee); border-radius: 50%; opacity: 0.6; 
+}
+.dots-tr { 
+  position: absolute; top: 20px; right: 25px; width: 60px; height: 60px; 
+  background-image: radial-gradient(#60a5fa 2px, transparent 2px); 
+  background-size: 16px 16px; opacity: 0.4; 
+}
+.dots-bl { 
+  position: absolute; bottom: 20px; left: 25px; width: 60px; height: 60px; 
+  background-image: radial-gradient(#60a5fa 2px, transparent 2px); 
+  background-size: 16px 16px; opacity: 0.3; 
+}
+
+/* ===== FOREGROUND CARD ===== */
+.card {
+  position: relative;
+  z-index: 1;
+  background: #ffffff;
+  width: 100%;
+  max-width: 380px; /* Reduced width */
+  margin: 10px auto; /* Centers the card with a gap around it */
+  border-radius: 40px;
+  padding: 12px 10px 15px; /* Reduced padding for lower height */
+  text-align: center;
+  height: auto;
+}
+
+/* ===== AVATAR & LOGO ===== */
+.avatar-wrapper {
+  position: relative;
+  width: 100px; 
+  height: 100px;
+  margin: -50px auto 0; 
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, #3b82f6, #22d3ee);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
+}
+
+.avatar-wrapper img { 
+  width: 100%; height: 100%; 
+  border-radius: 50%; object-fit: cover; 
+  background: #ffffff; 
+}
+
+.logo-badge {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px; height: 36px;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+  display: flex; align-items: center; justify-content: center;
+  padding: 6px;
+}
+
+.logo-badge img { width: 100%; height: 100%; object-fit: contain; }
+
+/* ===== TYPOGRAPHY ===== */
+.name { margin-top: 15px; font-size: 24px; font-weight: 700; color: #111827; font-family: 'Poppins', sans-serif; }
+.title { font-size: 15px; font-weight: 600; color: #0ea5e9; margin-top: 2px; font-family: 'Poppins', sans-serif; }
+.divider { height: 4px; width: 32px; background: linear-gradient(90deg, #0ea5e9, #2dd4bf); border-radius: 10px; margin: 8px auto 10px; }
+.bio { font-size: 13px; line-height: 1.5; color: #475569; max-width: 340px; margin: 0 auto 10px; font-family: 'Poppins', sans-serif; }
+
+/* ===== 2x2 GRID ===== */
+.features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; text-align: left; }
+.feature-item { background: #f8fafc; padding: 8px 10px; border-radius: 14px; }
+.feature-item .icon-wrap { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: #e0f2fe; border-radius: 50%; color: #0ea5e9; font-size: 12px; margin-bottom: 4px; }
+.feature-item h4 { font-size: 12px; font-weight: 600; color: #0f172a; margin-bottom: 2px; font-family: 'Poppins', sans-serif; }
+.feature-item p { font-size: 10.5px; color: #64748b; line-height: 1.4; font-family: 'Poppins', sans-serif; }
+
+/* ===== FOOTER BADGE ===== */
+.footer-badge { margin-top: 10px; background: #f8fafc; border-radius: 50px; padding: 8px 14px; display: inline-flex; align-items: center; gap: 10px; }
+.footer-badge i { color: #2dd4bf; font-size: 15px; }
+.footer-badge div { text-align: left; line-height: 1.3; }
+.footer-badge strong { display: block; font-size: 12px; font-weight: 600; color: #0f172a; font-family: 'Poppins', sans-serif; }
+.footer-badge span { font-size: 11px; font-weight: 400; color: #64748b; font-family: 'Poppins', sans-serif; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 450px) {
+  .card { padding: 10px 8px 12px; }
+  .background-wrapper { max-width: 100%; }
+  .profile-card-section { padding: 20px 10px; }
+}

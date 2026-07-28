@@ -1,0 +1,770 @@
+/* ============================================================
+   SCROLL REVEAL SYSTEM (Performance-Optimized)
+   ============================================================ */
+
+/* All reveal elements start hidden */
+.reveal {
+    opacity: 0;
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: opacity, transform;
+}
+
+/* When triggered */
+.reveal.active {
+    opacity: 1;
+}
+
+/* --- FADE UP (default) --- */
+.reveal.fade-up {
+    transform: translateY(40px);
+}
+.reveal.fade-up.active {
+    transform: translateY(0);
+}
+
+/* --- FADE LEFT --- */
+.reveal.fade-left {
+    transform: translateX(-40px);
+}
+.reveal.fade-left.active {
+    transform: translateX(0);
+}
+
+/* --- FADE RIGHT --- */
+.reveal.fade-right {
+    transform: translateX(40px);
+}
+.reveal.fade-right.active {
+    transform: translateX(0);
+}
+
+/* --- SCALE IN --- */
+.reveal.scale-in {
+    transform: scale(0.9);
+}
+.reveal.scale-in.active {
+    transform: scale(1);
+}
+
+/* --- FLIP IN --- */
+.reveal.flip-in {
+    transform: perspective(800px) rotateY(-10deg);
+}
+.reveal.flip-in.active {
+    transform: perspective(800px) rotateY(0deg);
+}
+
+
+/* ============================================================
+   STAGGER DELAYS (for children inside a stagger container)
+   ============================================================ */
+.stagger-children .reveal-child {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.stagger-children.active .reveal-child {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stagger-children.active .reveal-child:nth-child(1) { transition-delay: 0.1s; }
+.stagger-children.active .reveal-child:nth-child(2) { transition-delay: 0.2s; }
+.stagger-children.active .reveal-child:nth-child(3) { transition-delay: 0.3s; }
+.stagger-children.active .reveal-child:nth-child(4) { transition-delay: 0.4s; }
+.stagger-children.active .reveal-child:nth-child(5) { transition-delay: 0.5s; }
+.stagger-children.active .reveal-child:nth-child(6) { transition-delay: 0.6s; }
+.stagger-children.active .reveal-child:nth-child(7) { transition-delay: 0.7s; }
+.stagger-children.active .reveal-child:nth-child(8) { transition-delay: 0.8s; }
+.stagger-children.active .reveal-child:nth-child(9) { transition-delay: 0.9s; }
+
+
+/* ============================================================
+   HERO SECTION ANIMATIONS (Load-based, not scroll)
+   ============================================================ */
+.hero-content h1 {
+    animation: heroFadeUp 0.8s 0.1s both cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.hero-content p {
+    animation: heroFadeUp 0.8s 0.3s both cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.hero-tags {
+    animation: heroFadeUp 0.8s 0.5s both cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.hero-buttons {
+    animation: heroFadeUp 0.8s 0.7s both cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.hero-cards-wrapper {
+    animation: heroCardsIn 1s 0.5s both cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes heroFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroCardsIn {
+    from {
+        opacity: 0;
+        transform: translateY(60px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Hero tags float animation */
+.hero-tag {
+    animation: tagFloat 3s ease-in-out infinite;
+}
+.hero-tag:nth-child(2) { animation-delay: 0.3s; }
+.hero-tag:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes tagFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+/* Hero card continuous hover effect */
+.hero-card {
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.5s ease;
+}
+.hero-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+}
+
+
+/* ============================================================
+   1. PROFILE CARD 3D ENTRANCE ANIMATIONS
+   ============================================================ */
+
+/* Setup 3D perspective */
+.profile-card-section {
+    perspective: 800px;
+    transform-style: preserve-3d;
+}
+
+/* GPU acceleration for animated elements */
+.background-wrapper,
+.card {
+    will-change: transform;
+}
+
+/* When the scroll reveal triggers the active class */
+.profile-card-section.reveal.active .card {
+    animation: cardPop3D 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes cardPop3D {
+    0% { 
+        transform: rotateY(-20deg) rotateX(10deg) scale(0.85) translateY(40px); 
+        opacity: 0; 
+    }
+    100% { 
+        transform: rotateY(0deg) rotateX(0deg) scale(1) translateY(0); 
+        opacity: 1; 
+    }
+}
+
+/* Staggered inner elements */
+.profile-card-section.reveal.active .avatar-wrapper {
+    animation: avatarBounce 0.7s 0.25s both cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes avatarBounce {
+    0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+    70% { transform: scale(1.1) rotate(10deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+.profile-card-section.reveal.active .name { animation: fadeSlideUp 0.6s 0.35s both; }
+.profile-card-section.reveal.active .title { animation: fadeSlideUp 0.6s 0.45s both; }
+.profile-card-section.reveal.active .bio { animation: fadeSlideUp 0.6s 0.55s both; }
+
+/* Grid items pop in from below with a slight scale */
+.profile-card-section.reveal.active .features-grid .feature-item {
+    animation: scaleIn 0.5s 0.6s both;
+}
+.profile-card-section.reveal.active .features-grid .feature-item:nth-child(2) { animation-delay: 0.7s; }
+.profile-card-section.reveal.active .features-grid .feature-item:nth-child(3) { animation-delay: 0.8s; }
+.profile-card-section.reveal.active .features-grid .feature-item:nth-child(4) { animation-delay: 0.9s; }
+
+.profile-card-section.reveal.active .footer-badge {
+    animation: fadeSlideUp 0.6s 1.0s both;
+}
+
+@keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+
+/* ============================================================
+   2. CONTINUOUS BACKGROUND BLOB DRIFT
+   ============================================================ */
+.blob-top { animation: driftBlob 10s ease-in-out infinite alternate; }
+.blob-bottom-left { animation: driftBlob 12s ease-in-out infinite alternate-reverse; }
+.blob-bottom-right { animation: driftBlob 8s ease-in-out infinite alternate; }
+
+@keyframes driftBlob {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(30px, -20px) scale(1.1); }
+}
+
+
+/* ============================================================
+   3. HOVER 3D TILT
+   ============================================================ */
+.card {
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                box-shadow 0.4s ease;
+    transform-style: preserve-3d;
+}
+
+.card:hover {
+    transform: scale(1.02) rotateY(3deg) rotateX(3deg);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ============================================================
+   4. SECTION TITLE ANIMATIONS
+   ============================================================ */
+.section-title,
+.about-section-title {
+    position: relative;
+}
+
+.reveal.active .section-title,
+.reveal.active .about-section-title {
+    animation: titleReveal 0.6s both;
+}
+
+@keyframes titleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal.active .section-subtitle {
+    animation: subtitleReveal 0.6s 0.1s both;
+}
+
+@keyframes subtitleReveal {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ============================================================
+   5. STAT CARDS COUNTER ANIMATION
+   ============================================================ */
+.analytics-section .stat-card {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+    transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.analytics-section.active .stat-card {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.analytics-section.active .stat-card:nth-child(1) { transition-delay: 0.0s; }
+.analytics-section.active .stat-card:nth-child(2) { transition-delay: 0.1s; }
+.analytics-section.active .stat-card:nth-child(3) { transition-delay: 0.2s; }
+.analytics-section.active .stat-card:nth-child(4) { transition-delay: 0.3s; }
+.analytics-section.active .stat-card:nth-child(5) { transition-delay: 0.4s; }
+
+/* Donut chart spin-in */
+.analytics-section.active .donut-chart {
+    animation: donutSpin 0.8s 0.3s both cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes donutSpin {
+    from { transform: scale(0) rotate(-180deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* Mini chart draw animation */
+.analytics-section.active .mini-chart path {
+    animation: drawLine 1.5s 0.5s both ease-in-out;
+    stroke-dasharray: 200;
+    stroke-dashoffset: 200;
+}
+
+@keyframes drawLine {
+    to { stroke-dashoffset: 0; }
+}
+
+
+/* ============================================================
+   6. ABOUT SECTION ANIMATIONS
+   ============================================================ */
+.about-block-2col > div:first-child {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.about-block-2col > .about-image-wrapper {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.8s 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.8s 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal.active .about-block-2col > div:first-child,
+.reveal.active .about-block-2col > .about-image-wrapper {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Mission & Vision cards */
+.about-card-box {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal.active .about-card-box:nth-child(1) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.1s;
+}
+.reveal.active .about-card-box:nth-child(2) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.25s;
+}
+
+/* Value cards */
+.about-value-card {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+    transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal.active .about-value-card:nth-child(1) {
+    opacity: 1; transform: translateY(0) scale(1); transition-delay: 0.1s;
+}
+.reveal.active .about-value-card:nth-child(2) {
+    opacity: 1; transform: translateY(0) scale(1); transition-delay: 0.2s;
+}
+.reveal.active .about-value-card:nth-child(3) {
+    opacity: 1; transform: translateY(0) scale(1); transition-delay: 0.3s;
+}
+.reveal.active .about-value-card:nth-child(4) {
+    opacity: 1; transform: translateY(0) scale(1); transition-delay: 0.4s;
+}
+.reveal.active .about-value-card:nth-child(5) {
+    opacity: 1; transform: translateY(0) scale(1); transition-delay: 0.5s;
+}
+
+
+/* ============================================================
+   6B. ABOUT PAGE — STAGGER GRIDS
+   ============================================================ */
+.about-services-grid .about-service-item,
+.about-approach-grid .about-step-card,
+.about-why-grid .about-why-item,
+.about-team-grid .about-team-card,
+.about-industries-wrapper .about-industry-tag {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal.active .about-services-grid .about-service-item,
+.reveal.active .about-approach-grid .about-step-card,
+.reveal.active .about-why-grid .about-why-item,
+.reveal.active .about-team-grid .about-team-card,
+.reveal.active .about-industries-wrapper .about-industry-tag {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal.active .about-services-grid .about-service-item:nth-child(1),
+.reveal.active .about-approach-grid .about-step-card:nth-child(1),
+.reveal.active .about-why-grid .about-why-item:nth-child(1),
+.reveal.active .about-team-grid .about-team-card:nth-child(1),
+.reveal.active .about-industries-wrapper .about-industry-tag:nth-child(1) { transition-delay: 0.05s; }
+
+.reveal.active .about-services-grid .about-service-item:nth-child(2),
+.reveal.active .about-approach-grid .about-step-card:nth-child(2),
+.reveal.active .about-why-grid .about-why-item:nth-child(2),
+.reveal.active .about-team-grid .about-team-card:nth-child(2),
+.reveal.active .about-industries-wrapper .about-industry-tag:nth-child(2) { transition-delay: 0.1s; }
+
+.reveal.active .about-services-grid .about-service-item:nth-child(3),
+.reveal.active .about-approach-grid .about-step-card:nth-child(3),
+.reveal.active .about-why-grid .about-why-item:nth-child(3),
+.reveal.active .about-team-grid .about-team-card:nth-child(3),
+.reveal.active .about-industries-wrapper .about-industry-tag:nth-child(3) { transition-delay: 0.15s; }
+
+.reveal.active .about-services-grid .about-service-item:nth-child(4),
+.reveal.active .about-approach-grid .about-step-card:nth-child(4),
+.reveal.active .about-why-grid .about-why-item:nth-child(4),
+.reveal.active .about-team-grid .about-team-card:nth-child(4),
+.reveal.active .about-industries-wrapper .about-industry-tag:nth-child(4) { transition-delay: 0.2s; }
+
+.reveal.active .about-services-grid .about-service-item:nth-child(5),
+.reveal.active .about-approach-grid .about-step-card:nth-child(5),
+.reveal.active .about-why-grid .about-why-item:nth-child(5),
+.reveal.active .about-industries-wrapper .about-industry-tag:nth-child(5) { transition-delay: 0.25s; }
+
+.reveal.active .about-services-grid .about-service-item:nth-child(6),
+.reveal.active .about-why-grid .about-why-item:nth-child(6),
+.reveal.active .about-industries-wrapper .about-industry-tag:nth-child(6) { transition-delay: 0.3s; }
+
+.reveal.active .about-services-grid .about-service-item:nth-child(7),
+.reveal.active .about-industries-wrapper .about-industry-tag:nth-child(7) { transition-delay: 0.35s; }
+
+.reveal.active .about-services-grid .about-service-item:nth-child(8),
+.reveal.active .about-industries-wrapper .about-industry-tag:nth-child(8) { transition-delay: 0.4s; }
+
+.reveal.active .about-services-grid .about-service-item:nth-child(9),
+.reveal.active .about-industries-wrapper .about-industry-tag:nth-child(9) { transition-delay: 0.45s; }
+
+.reveal.active .about-services-grid .about-service-item:nth-child(10),
+.reveal.active .about-industries-wrapper .about-industry-tag:nth-child(10) { transition-delay: 0.5s; }
+
+.reveal.active .about-industries-wrapper .about-industry-tag:nth-child(11) { transition-delay: 0.55s; }
+.reveal.active .about-industries-wrapper .about-industry-tag:nth-child(12) { transition-delay: 0.6s; }
+
+/* About image hover */
+.about-image-wrapper img {
+    transition: transform 0.5s ease;
+}
+.about-image-wrapper:hover img {
+    transform: scale(1.03);
+}
+
+/* About hero entrance */
+.about-hero h1 {
+    animation: titleReveal 0.7s 0.1s both;
+}
+.about-hero p {
+    animation: subtitleReveal 0.7s 0.25s both;
+}
+
+/* About CTA box entrance */
+.about-cta-box h2 {
+    animation: titleReveal 0.6s 0.1s both;
+}
+.about-cta-box p {
+    animation: subtitleReveal 0.6s 0.2s both;
+}
+.about-cta-box .btn-large {
+    animation: heroFadeUp 0.6s 0.35s both;
+}
+
+
+/* ============================================================
+   7. INQUIRY FORM ANIMATIONS
+   ============================================================ */
+.inquiry-form-wrapper {
+    opacity: 0;
+    transform: translateY(40px) scale(0.97);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal.active .inquiry-form-wrapper {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Left panel slide in */
+.inquiry-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.7s 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.7s 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.reveal.active .inquiry-left {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Right panel slide in */
+.inquiry-right {
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.7s 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.7s 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.reveal.active .inquiry-right {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Form inputs stagger */
+.inquiry-form .form-group {
+    opacity: 0;
+    transform: translateX(15px);
+    transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.reveal.active .inquiry-form .form-group:nth-child(1) { opacity: 1; transform: translateX(0); transition-delay: 0.4s; }
+.reveal.active .inquiry-form .form-group:nth-child(2) { opacity: 1; transform: translateX(0); transition-delay: 0.5s; }
+.reveal.active .inquiry-form .form-group:nth-child(3) { opacity: 1; transform: translateX(0); transition-delay: 0.6s; }
+.reveal.active .inquiry-form .form-group:nth-child(4) { opacity: 1; transform: translateX(0); transition-delay: 0.7s; }
+
+/* Contact items stagger */
+.inquiry-contact-item {
+    opacity: 0;
+    transform: translateX(-15px);
+    transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.reveal.active .inquiry-contact-item:nth-child(1) { opacity: 1; transform: translateX(0); transition-delay: 0.3s; }
+.reveal.active .inquiry-contact-item:nth-child(2) { opacity: 1; transform: translateX(0); transition-delay: 0.45s; }
+
+
+/* ============================================================
+   8. TRUST BAR ANIMATIONS
+   ============================================================ */
+.trust-bar .trust-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.trust-bar.active .trust-item:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.0s; }
+.trust-bar.active .trust-item:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.1s; }
+.trust-bar.active .trust-item:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.2s; }
+.trust-bar.active .trust-item:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.3s; }
+
+/* Trust icon bounce */
+.trust-bar.active .trust-item i {
+    animation: iconBounce 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+.trust-bar.active .trust-item:nth-child(1) i { animation-delay: 0.2s; }
+.trust-bar.active .trust-item:nth-child(2) i { animation-delay: 0.3s; }
+.trust-bar.active .trust-item:nth-child(3) i { animation-delay: 0.4s; }
+.trust-bar.active .trust-item:nth-child(4) i { animation-delay: 0.5s; }
+
+@keyframes iconBounce {
+    0% { transform: scale(0); }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+
+/* ============================================================
+   9. CTA BANNER ANIMATION
+   ============================================================ */
+.cta-banner {
+    opacity: 0;
+    transform: scale(0.97);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.cta-banner.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.cta-banner.active h3 {
+    animation: titleReveal 0.6s 0.1s both;
+}
+.cta-banner.active p {
+    animation: subtitleReveal 0.6s 0.2s both;
+}
+.cta-banner.active .btn-cta-large {
+    animation: heroFadeUp 0.6s 0.35s both;
+}
+
+
+/* ============================================================
+   10. SERVICE / PORTFOLIO / CASE STUDY CARD STAGGER
+   (Scoped to homepage sections only so listing pages are unaffected)
+   ============================================================ */
+.home-services-section .services-grid,
+.home-portfolio-section .portfolio-grid,
+.home-case-studies-section .case-grid {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.home-services-section .services-grid.active,
+.home-portfolio-section .portfolio-grid.active,
+.home-case-studies-section .case-grid.active {
+    opacity: 1;
+}
+
+/* Individual cards stagger in */
+.home-services-section .services-grid.active .service-card-enhanced,
+.home-portfolio-section .portfolio-grid.active .portfolio-card,
+.home-case-studies-section .case-grid.active .case-card {
+    animation: cardStagger 0.6s both cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.home-services-section .services-grid.active .service-card-enhanced:nth-child(1),
+.home-portfolio-section .portfolio-grid.active .portfolio-card:nth-child(1),
+.home-case-studies-section .case-grid.active .case-card:nth-child(1) { animation-delay: 0.1s; }
+
+.home-services-section .services-grid.active .service-card-enhanced:nth-child(2),
+.home-portfolio-section .portfolio-grid.active .portfolio-card:nth-child(2),
+.home-case-studies-section .case-grid.active .case-card:nth-child(2) { animation-delay: 0.2s; }
+
+.home-services-section .services-grid.active .service-card-enhanced:nth-child(3),
+.home-portfolio-section .portfolio-grid.active .portfolio-card:nth-child(3),
+.home-case-studies-section .case-grid.active .case-card:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes cardStagger {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ============================================================
+   10B. LISTING PAGE CARD STAGGER (services.html, portfolio.html)
+   ============================================================ */
+.services-grid.active .service-card-enhanced,
+.portfolio-grid.active .portfolio-card {
+    animation: cardStagger 0.5s both cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.services-grid.active .service-card-enhanced:nth-child(1),
+.portfolio-grid.active .portfolio-card:nth-child(1) { animation-delay: 0.05s; }
+.services-grid.active .service-card-enhanced:nth-child(2),
+.portfolio-grid.active .portfolio-card:nth-child(2) { animation-delay: 0.1s; }
+.services-grid.active .service-card-enhanced:nth-child(3),
+.portfolio-grid.active .portfolio-card:nth-child(3) { animation-delay: 0.15s; }
+.services-grid.active .service-card-enhanced:nth-child(4),
+.portfolio-grid.active .portfolio-card:nth-child(4) { animation-delay: 0.2s; }
+.services-grid.active .service-card-enhanced:nth-child(5),
+.portfolio-grid.active .portfolio-card:nth-child(5) { animation-delay: 0.25s; }
+.services-grid.active .service-card-enhanced:nth-child(6),
+.portfolio-grid.active .portfolio-card:nth-child(6) { animation-delay: 0.3s; }
+
+/* ============================================================
+   10C. LISTING PAGE CARD STAGGER (testimonials, blog, case-studies)
+   ============================================================ */
+.testimonials-grid.active .testimonial-card,
+.blog-grid.active .blog-card,
+#caseStudiesGrid.active .case-card {
+    animation: cardStagger 0.5s both cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.testimonials-grid.active .testimonial-card:nth-child(1),
+.blog-grid.active .blog-card:nth-child(1),
+#caseStudiesGrid.active .case-card:nth-child(1) { animation-delay: 0.05s; }
+.testimonials-grid.active .testimonial-card:nth-child(2),
+.blog-grid.active .blog-card:nth-child(2),
+#caseStudiesGrid.active .case-card:nth-child(2) { animation-delay: 0.1s; }
+.testimonials-grid.active .testimonial-card:nth-child(3),
+.blog-grid.active .blog-card:nth-child(3),
+#caseStudiesGrid.active .case-card:nth-child(3) { animation-delay: 0.15s; }
+.testimonials-grid.active .testimonial-card:nth-child(4),
+.blog-grid.active .blog-card:nth-child(4),
+#caseStudiesGrid.active .case-card:nth-child(4) { animation-delay: 0.2s; }
+.testimonials-grid.active .testimonial-card:nth-child(5),
+.blog-grid.active .blog-card:nth-child(5),
+#caseStudiesGrid.active .case-card:nth-child(5) { animation-delay: 0.25s; }
+.testimonials-grid.active .testimonial-card:nth-child(6),
+.blog-grid.active .blog-card:nth-child(6),
+#caseStudiesGrid.active .case-card:nth-child(6) { animation-delay: 0.3s; }
+
+
+/* ============================================================
+   11. BUTTON PULSE ON SCROLL (subtle attention grabber)
+   ============================================================ */
+.btn-primary.active-pulse,
+.btn-cta-large.active-pulse {
+    animation: btnPulse 2s 1s ease-in-out;
+}
+
+@keyframes btnPulse {
+    0%, 100% { box-shadow: 0 4px 15px rgba(0, 168, 168, 0.2); }
+    50% { box-shadow: 0 4px 30px rgba(0, 168, 168, 0.5); }
+}
+
+
+/* ============================================================
+   12. ACCESSIBILITY: REDUCED MOTION SUPPORT
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transform: none !important;
+    }
+
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .reveal.active {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .analytics-section .stat-card,
+    .about-card-box,
+    .about-value-card,
+    .trust-bar .trust-item,
+    .inquiry-form .form-group,
+    .inquiry-contact-item {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .card:hover {
+        transform: scale(1.02) !important;
+    }
+
+    .profile-card-section.reveal.active .card {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .hero-content h1,
+    .hero-content p,
+    .hero-tags,
+    .hero-buttons,
+    .hero-cards-wrapper {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Testimonials</title>
+  <link rel="stylesheet" href="/frontend/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><h2><i class="fas fa-crown"></i> Admin Panel</h2><div class="sub">NexGrowth Digital Agency</div></div>
+    <ul>
+      <li><a href="../dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+      <li><a href="leads.html"><i class="fas fa-users"></i> Leads <span class="notif-badge" id="leadsBadge"></span></a></li>
+      <li><a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a></li>
+      <li><a href="portfolio.html"><i class="fas fa-images"></i> Portfolio</a></li>
+      <li class="active"><a href="testimonials.html"><i class="fas fa-comment-dots"></i> Testimonials</a></li>
+      <li><a href="case-studies.html"><i class="fas fa-briefcase"></i> Case Studies</a></li>
+      <li><a href="blogs.html"><i class="fas fa-blog"></i> Blogs</a></li>
+      <li><a href="quotes.html"><i class="fas fa-quote-right"></i> Quotes <span class="notif-badge" id="quotesBadge"></span></a></li>
+      <li><a href="notifications.html"><i class="fas fa-bell"></i> Notifications <span class="notif-badge" id="sidebarBadge"></span></a></li>
+    </ul>
+    <div class="sidebar-footer">v2.0 &bull; NexGrowth</div>
+  </aside>
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <nav class="top-navbar">
+    <div class="nav-left"><button id="menuToggle" class="menu-btn"><i class="fas fa-bars"></i></button><div class="logo-text"><span class="nex">NEX</span><span class="growth">GROWTH</span><div class="sub-text">DIGITAL AGENCY</div></div></div>
+    <div class="nav-right"><div class="nav-notif-wrap"><a href="notifications.html"><i class="fas fa-bell"></i></a><span class="nav-notif-badge" id="notifNavBadge"></span></div><span class="admin-badge"><i class="fas fa-user-shield"></i> Admin</span><button class="btn btn-sm btn-danger" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
+  </nav>
+
+  <main class="main-content">
+    <section class="content-section active">
+      <div class="section-header">
+        <h2><i class="fas fa-comment-dots"></i> Manage Testimonials</h2>
+        <button class="btn" id="addTestimonialBtn"><i class="fas fa-plus"></i> Add Testimonial</button>
+      </div>
+      <div class="card"><div class="card-body" style="padding:0;"><div style="overflow-x:auto;">
+        <table><thead><tr><th>Client</th><th>Company</th><th>Rating</th><th>Feedback</th><th>Actions</th></tr></thead><tbody id="testimonialsBody"></tbody></table>
+      </div></div></div>
+    </section>
+  </main>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal">
+    <div class="modal-content" style="max-width:420px;text-align:center;">
+      <div style="margin-bottom:1rem;"><div style="width:60px;height:60px;border-radius:50%;background:#fef2f2;display:inline-flex;align-items:center;justify-content:center;"><i class="fas fa-trash-alt" style="font-size:1.5rem;color:#dc2626;"></i></div></div>
+      <h3 style="border:none;padding:0;margin-bottom:0.5rem;">Delete Testimonial?</h3>
+      <p style="color:#64748b;margin-bottom:1.5rem;">Are you sure you want to delete this testimonial? This action cannot be undone.</p>
+      <div id="deleteInfo" style="background:#f8fafc;border-radius:8px;padding:0.8rem;margin-bottom:1.5rem;text-align:left;font-size:0.85rem;color:#475569;"></div>
+      <div style="display:flex;gap:0.8rem;justify-content:center;">
+        <button class="btn btn-danger" id="confirmDeleteBtn" onclick="confirmDelete()"><i class="fas fa-trash-alt"></i> Yes, Delete</button>
+        <button class="btn" style="background:#6c757d;" onclick="closeDeleteModal()">No, Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonial Modal -->
+  <div id="testimonialModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h3 id="modalTitle">Add Testimonial</h3>
+      <form id="testimonialForm">
+        <input type="hidden" id="testimonialId">
+        <div class="form-group"><label>Client Name</label><input type="text" id="clientName" required></div>
+        <div class="form-group"><label>Company</label><input type="text" id="company" required></div>
+        <div class="form-group"><label>Feedback</label><textarea id="feedback" rows="3" required></textarea></div>
+        <div class="form-group"><label>Rating (1-5)</label><input type="number" id="rating" min="1" max="5" required></div>
+        <div class="form-group">
+          <label>Upload Photo</label>
+          <input type="file" id="photoFile" accept="image/*">
+          <img id="existingPhotoPreview" src="" alt="Current Photo" style="max-width:100px;max-height:100px;margin-top:10px;display:none;border:1px solid #ddd;border-radius:4px;">
+        </div>
+        <div class="form-group"><label><input type="checkbox" id="verified"> Verified Client</label></div>
+        <button type="submit" class="btn">Save</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/admin/js/admin-commen.js"></script>
+  <script src="/admin/js/testimonials-admin.js"></script>
+  <script>
+    (function() {
+      var BASE = 'http://localhost:5000';
+      function pollAll() {
+        try {
+          var t = localStorage.getItem('adminToken');
+          if (!t) return;
+          var h = { 'Authorization': 'Bearer ' + t };
+          // Notifications
+          fetch(BASE + '/api/notifications/unread-count', { headers: h })
+            .then(function(r) { return r.json(); }).then(function(d) {
+              var sb = document.getElementById('sidebarBadge');
+              var nb = document.getElementById('notifNavBadge');
+              if (d.success && d.count > 0) {
+                if (sb) { sb.textContent = d.count; sb.style.display = 'inline'; }
+                if (nb) { nb.textContent = d.count; nb.style.display = 'inline'; }
+              } else {
+                if (sb) sb.style.display = 'none';
+                if (nb) nb.style.display = 'none';
+              }
+            }).catch(function(){});
+          // Leads
+          fetch(BASE + '/api/leads/count', { headers: h })
+            .then(function(r) { return r.json(); }).then(function(d) {
+              var lb = document.getElementById('leadsBadge');
+              if (lb && d.success && d.unread > 0) { lb.textContent = d.unread; lb.style.display = 'inline'; }
+              else if (lb) lb.style.display = 'none';
+            }).catch(function(){});
+          // Quotes
+          fetch(BASE + '/api/quote-requests/count', { headers: h })
+            .then(function(r) { return r.json(); }).then(function(d) {
+              var qb = document.getElementById('quotesBadge');
+              if (qb && d.success && d.unread > 0) { qb.textContent = d.unread; qb.style.display = 'inline'; }
+              else if (qb) qb.style.display = 'none';
+            }).catch(function(){});
+        } catch(e) {}
+      }
+      pollAll();
+      setInterval(pollAll, 30000);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexGrowth | Home</title>
+  <link rel="icon" type="image/png" href="/frontend/images/logo.png">
+  
+  <!-- Common Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animation.css">
+  
+  <!-- NEW: Add the Poppins Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- NEW: Link your Profile Card CSS -->
+  <link rel="stylesheet" href="/frontend/css/profile-cards.css">
+
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <header>
+    <nav>
+  <!-- Logo Wrapper -->
+  <div class="logo-wrapper" style="display: flex; align-items: center; gap: 10px;">
+    <img src="images/logo.png" alt="NexGrowth Logo" class="logo-img" style="height: 40px; width: auto;">
+    <div class="logo">
+      <span class="nex" style="font-weight: 800; color: #003366;">NEX</span><span class="growth" style="font-weight: 800; color: #00a8a8;">GROWTH</span>
+      <div class="sub-text" style="font-size: 10px; text-transform: uppercase; letter-spacing: 1px;">DIGITAL AGENCY</div>
+    </div>
+  </div>
+
+  <!-- Mobile Hamburger -->
+  <div class="menu-toggle" id="mobileMenu">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </div>
+
+  <!-- Nav Links -->
+  <ul class="nav-links">
+    <li><a href="index.html" style="color: var(--accent-teal);">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="testimonials.html">Testimonials</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="quote-calculator.html">Quote Calculator</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="contact.html" class="btn" style="padding: 0.5rem 1.5rem; color: white">Contact Us</a></li>
+  </ul>
+</nav>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <!-- HERO SECTION -->
+<section class="hero-section">
+  <div class="hero-content">
+    <h1>Grow Your <span class="highlight-teal">Business</span> With Us</h1>
+    <p>Result-driven digital solutions to help your brand stand out, grow faster, and reach the right audience.</p>
+    
+    <div class="hero-tags">
+      <div class="hero-tag"><i class="fas fa-chart-bar"></i> SEO</div>
+      <div class="hero-tag"><i class="fas fa-globe"></i> Social Media</div>
+      <div class="hero-tag"><i class="fas fa-code"></i> Web Development</div>
+    </div>
+
+    <div class="hero-buttons">
+      <a href="contact.html" class="btn-primary">Get a Free Consultation <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+
+  <!-- Floating / Overlapping Image Cards (Reference Image Style) -->
+  <div class="hero-cards-wrapper">
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=500&q=80" alt="SEO Strategy">
+    </div>
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=500&q=80" alt="Team Work">
+    </div>
+    <div class="hero-card main-card">
+      <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=500&q=80" alt="Business Growth">
+    </div>
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=500&q=80" alt="Analytics">
+    </div>
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=500&q=80" alt="Success">
+    </div>
+  </div>
+</section>
+
+    <!-- ANALYTICS CARDS -->
+    <section class="analytics-section reveal fade-up" aria-live="polite">
+      <!-- Card 1: Growth (Month-over-Month) -->
+      <div class="stat-card" id="stat-growth">
+        <h4>Growth</h4>
+        <div class="value"><span class="stat-prefix">+</span><span class="stat-number" data-target="0">0</span><span class="stat-suffix">%</span></div>
+        <svg class="mini-chart" viewBox="0 0 100 40">
+          <path d="M0 35 L20 30 L40 25 L60 15 L80 10 L100 5" stroke="#00b4d8" stroke-width="2" fill="none" />
+          <circle cx="100" cy="5" r="3" fill="#00b4d8" />
+        </svg>
+      </div>
+
+      <!-- Card 2: Client Satisfaction (Donut) -->
+      <div class="stat-card" id="stat-satisfaction">
+        <h4>Satisfaction</h4>
+        <div class="donut-wrapper">
+          <div class="donut-chart" id="donut-chart">
+            <span class="donut-label" id="donut-label">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Traffic (Total Engagement) -->
+      <div class="stat-card" id="stat-traffic">
+        <h4>Traffic</h4>
+        <div class="value"><span class="stat-number" data-target="0">0</span><span class="stat-suffix">K</span></div>
+        <span class="trend" id="traffic-trend"></span>
+      </div>
+
+      <!-- Card 4: Leads (Total) -->
+      <div class="stat-card" id="stat-leads">
+        <h4>Leads</h4>
+        <div class="value"><span class="stat-number" data-target="0">0</span><span class="stat-suffix">K</span></div>
+        <span class="trend" id="leads-trend"></span>
+      </div>
+
+      <!-- Card 5: ROI (Client Return) -->
+      <div class="stat-card" id="stat-roi">
+        <h4>ROI</h4>
+        <div class="value"><span class="stat-number" data-target="0">0</span><span class="stat-suffix">x</span></div>
+        <span class="trend" id="roi-trend"></span>
+      </div>
+    </section>
+
+
+    <section>
+    
+      <!--Cards section-->
+
+          <!-- PROFILE CARD SECTION -->
+   <section class="profile-card-section">
+  
+  <!-- ====== CARD 1: KHAIR ULLAH ====== -->
+  <div class="background-wrapper">
+    <!-- Background Art Layer -->
+    <div class="bg-layer">
+      <div class="blob-top"></div>
+      <div class="blob-bottom-left"></div>
+      <div class="blob-bottom-right"></div>
+      <div class="dots-tr"></div>
+      <div class="dots-bl"></div>
+    </div>
+
+    <!-- Foreground White Card -->
+    <div class="card">
+      <!-- Avatar and Logo -->
+      <div class="avatar-wrapper">
+        <img src="/frontend/images/mypic.png" alt="Profile Photo" />
+        <div class="logo-badge">
+          <img src="/frontend/images/logo.png" alt="Logo" />
+        </div>
+      </div>
+
+      <!-- Text Content -->
+      <h1 class="name">Khair Ullah</h1>
+      <p class="title">Founder of NexGrowth</p>
+      <div class="divider"></div>
+
+      <p class="bio">
+        I'm passionate about helping businesses grow through innovative digital strategies. With expertise in SEO, Social Media, and Web Development, I focus on delivering real results and long-term value.
+      </p>
+
+      <!-- 2x2 Grid -->
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="icon-wrap"><i class="fas fa-rocket"></i></div>
+          <h4>Vision</h4>
+          <p>To empower businesses to reach their full potential in the digital world.</p>
+        </div>
+        <div class="feature-item">
+          <div class="icon-wrap"><i class="fas fa-chart-simple"></i></div>
+          <h4>Expertise</h4>
+          <p>SEO, Social Media Marketing, Web Development.</p>
+        </div>
+        <div class="feature-item">
+          <div class="icon-wrap"><i class="fas fa-bullseye"></i></div>
+          <h4>Mission</h4>
+          <p>Deliver data-driven solutions that create measurable growth.</p>
+        </div>
+        <div class="feature-item">
+          <div class="icon-wrap"><i class="fas fa-user"></i></div>
+          <h4>Focus</h4>
+          <p>Customer satisfaction, quality, and long-term partnerships.</p>
+        </div>
+      </div>
+
+      <!-- Footer Badge -->
+      <div class="footer-badge">
+        <i class="fas fa-trophy"></i>
+        <div>
+          <strong>Committed to Excellence.</strong>
+          <span>Focused on Growth.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== CARD 2: HARIRA ====== -->
+  <div class="background-wrapper">
+    <!-- Background Art Layer -->
+    <div class="bg-layer">
+      <div class="blob-top"></div>
+      <div class="blob-bottom-left"></div>
+      <div class="blob-bottom-right"></div>
+      <div class="dots-tr"></div>
+      <div class="dots-bl"></div>
+    </div>
+
+    <!-- Foreground White Card -->
+    <div class="card">
+      <!-- Avatar and Logo -->
+      <div class="avatar-wrapper">
+        <img src="/frontend/images/haseen.jpeg" alt="Profile Photo" />
+        <div class="logo-badge">
+          <img src="/frontend/images/logo.png" alt="Logo" />
+        </div>
+      </div>
+
+      <!-- Text Content -->
+      <h1 class="name">Haseen Ullah</h1>
+      <p class="title">Co-Founder of NexGrowth</p>
+      <div class="divider"></div>
+
+      <p class="bio">
+        I bring creativity and technical precision to every project. Specializing in UI/UX design, content strategy, and brand development, I ensure our clients stand out in the competitive digital landscape.
+      </p>
+
+      <!-- 2x2 Grid -->
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="icon-wrap"><i class="fas fa-rocket"></i></div>
+          <h4>Vision</h4>
+          <p>To craft compelling digital experiences that inspire and convert.</p>
+        </div>
+        <div class="feature-item">
+          <div class="icon-wrap"><i class="fas fa-chart-simple"></i></div>
+          <h4>Expertise</h4>
+          <p>UI/UX Design, Content Strategy, Brand Development.</p>
+        </div>
+        <div class="feature-item">
+          <div class="icon-wrap"><i class="fas fa-bullseye"></i></div>
+          <h4>Mission</h4>
+          <p>Build visually stunning and user-centric digital products.</p>
+        </div>
+        <div class="feature-item">
+          <div class="icon-wrap"><i class="fas fa-user"></i></div>
+          <h4>Focus</h4>
+          <p>Creativity, user experience, and impactful brand storytelling.</p>
+        </div>
+      </div>
+
+      <!-- Footer Badge -->
+      <div class="footer-badge">
+        <i class="fas fa-trophy"></i>
+        <div>
+          <strong>Creative Excellence.</strong>
+          <span>Design-Driven Growth.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+        <!-- ========================================================== -->
+    <!-- ABOUT US SECTION (HOMEPAGE TEASER)                          -->
+    <!-- ========================================================== -->
+    <section class="container reveal fade-up" style="padding: 4rem 1.5rem 2rem;">
+      
+      <!-- Story & Image -->
+      <div class="about-block-2col">
+        <div>
+          <h2 class="about-section-title">About NexGrowth</h2>
+          <p>NexGrowth was founded with a simple vision: to bridge the gap between businesses and modern digital technology.</p>
+          <p>Many businesses invest significant time and money into digital marketing but struggle to achieve meaningful results due to outdated strategies and poor user experiences. We provide transparent, performance-focused, and customer-centric digital solutions.</p>
+        </div>
+        <div class="about-image-wrapper">
+          <img src="images/about.png" alt="NexGrowth Team Working Together" />
+        </div>
+      </div>
+
+      <!-- Mission & Vision -->
+      <div class="about-mission-vision" style="margin-top: 2rem;">
+        <div class="about-card-box">
+          <h3><i class="fas fa-bullseye" style="color:#00a8a8; margin-right:10px;"></i> Our Mission</h3>
+          <p>To empower businesses through innovative digital solutions that enhance their online presence, increase customer engagement, generate qualified leads, and drive sustainable business growth.</p>
+        </div>
+        <div class="about-card-box">
+          <h3><i class="fas fa-eye" style="color:#00a8a8; margin-right:10px;"></i> Our Vision</h3>
+          <p>To become one of the most trusted digital growth partners for businesses worldwide by delivering innovative, reliable, and result-oriented digital solutions for every scale.</p>
+        </div>
+      </div>
+
+      <!-- Core Values -->
+      <div style="margin-top: 3rem;">
+        <h2 class="about-section-title" style="display:block; text-align:center;">Our Core Values</h2>
+        <div class="about-values-grid">
+          <div class="about-value-card"><i class="fas fa-balance-scale"></i><h4>Integrity</h4><p>Honesty, transparency, and accountability in every recommendation and decision.</p></div>
+          <div class="about-value-card"><i class="fas fa-lightbulb"></i><h4>Innovation</h4><p>Continuously exploring new tools and strategies to keep clients ahead of the competition.</p></div>
+          <div class="about-value-card"><i class="fas fa-medal"></i><h4>Excellence</h4><p>Maintaining the highest standards in every project, from planning to optimization.</p></div>
+        </div>
+      </div>
+
+      <!-- NEW CTA BUTTON TO FULL ABOUT PAGE  -->
+      <div style="text-align: center; margin-top: 2.5rem;">
+        <a href="about.html" class="btn-primary">Visit Our Complete About Us <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+    </section>
+    <!-- ========================================================== -->
+
+    <!-- ========================================================== -->
+    <!-- SERVICES SECTION (HOMEPAGE TEASER - 3 CARDS)                 -->
+    <!-- ========================================================== -->
+    <section class="home-services-section container reveal fade-up">
+      <h2 class="section-title">Our Core Services</h2>
+      <p class="section-subtitle">We help businesses scale through result-driven digital marketing and technology.</p>
+      
+      <!-- Grid where 3 cards will be injected -->
+      <div id="homeServicesGrid" class="services-grid">
+        <!-- Injected by JavaScript -->
+      </div>
+
+      <!-- 🟢 CTA BUTTON TO FULL SERVICES PAGE 🟢 -->
+      <div style="text-align: center; margin-top: 2.5rem;">
+        <a href="services.html" class="btn-primary">More Services <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </section>
+    <!-- ========================================================== -->
+
+    <!-- ========================================================== -->
+    <!-- NEW: PORTFOLIO SECTION (HOMEPAGE TEASER - 3 CARDS)           -->
+    <!-- ========================================================== -->
+    <section class="home-portfolio-section container reveal fade-up">
+      <h2 class="section-title">Our Recent Work</h2>
+      <p class="section-subtitle">We deliver exceptional results for our clients. Take a look at some of our featured projects.</p>
+      
+      <!-- Grid where 3 cards will be injected -->
+      <div id="homePortfolioGrid" class="portfolio-grid">
+        <!-- Injected by JavaScript -->
+      </div>
+
+      <!-- 🟢 CTA BUTTON TO FULL PORTFOLIO PAGE 🟢 -->
+      <div style="text-align: center; margin-top: 2.5rem;">
+        <a href="portfolio.html" class="btn-primary">View more Portfolios <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+
+    <!-- ========================================================== -->
+    <!-- CASE STUDIES SECTION (HOMEPAGE TEASER - 3 CARDS)             -->
+    <!-- ========================================================== -->
+    <section class="home-case-studies-section container reveal fade-up">
+      <h2 class="section-title">Our Success Stories</h2>
+      <p class="section-subtitle">See how we helped our clients achieve remarkable growth through tailored strategies.</p>
+      
+      <div id="homeCaseStudiesGrid" class="case-grid">
+        <!-- Injected by JavaScript -->
+      </div>
+
+      <div style="text-align: center; margin-top: 2.5rem;">
+        <a href="case-studies.html" class="btn-primary">View All Case Studies <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </section>
+
+
+<!-- QUICK INQUIRY SECTION -->
+<section class="inquiry-section reveal fade-up">
+  <div class="inquiry-form-wrapper">
+    
+    <!-- LEFT PANEL (Dark Blue) -->
+    <div class="inquiry-left">
+      <h2>Ready to scale?</h2>
+      <p>Drop us a line to schedule a strategic audit. Let's find your business's hidden growth levers together.</p>
+      
+      <div class="inquiry-contact">
+        <div class="inquiry-contact-item">
+          <div class="icon-circle"><i class="fas fa-phone-alt"></i></div>
+          <div>
+            <span class="label">CALL US</span>
+            <span class="value">+1 (555) GROW-NOW</span>
+          </div>
+        </div>
+        <div class="inquiry-contact-item">
+          <div class="icon-circle"><i class="fas fa-envelope"></i></div>
+          <div>
+            <span class="label">EMAIL US</span>
+            <span class="value">hello@nexgrowth.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL (White - Aapka form ab vertically stacked hai) -->
+    <div class="inquiry-right">
+      <form class="inquiry-form contact-form-submit">
+        <div class="form-group">
+          <input type="text" name="name" placeholder="Your Name" required>
+        </div>
+        <div class="form-group">
+          <input type="email" name="email" placeholder="Email Address" required>
+        </div>
+        <div class="form-group">
+          <input type="tel" name="phone" placeholder="Phone Number" required>
+        </div>
+        <div class="form-group full-width">
+          <textarea name="message" placeholder="Tell us about your project..." rows="4"></textarea>
+        </div>
+        
+        <button type="submit" class="btn-submit">Send Inquiry <i class="fas fa-paper-plane"></i></button>
+        <div class="feedback full-width"></div>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+    <!-- TRUST BAR -->
+    <section class="trust-bar reveal fade-up">
+      <div class="trust-item">
+        <i class="fas fa-rocket"></i>
+        <div>
+          <h5>Proven Results</h5>
+          <span>We deliver measurable growth</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <i class="fas fa-check-circle"></i>
+        <div>
+          <h5>Trusted by Clients</h5>
+          <span>100+ happy businesses</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <i class="fas fa-clock"></i>
+        <div>
+          <h5>On-Time Delivery</h5>
+          <span>We value your time</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <i class="fas fa-headset"></i>
+        <div>
+          <h5>24/7 Support</h5>
+          <span>We're always here to help</span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- ========================================================== -->
+  <!-- PREMIUM FOOTER (Enhanced Design, Dark Theme, Glassmorphism)  -->
+  <!-- ========================================================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      
+      <!-- Top CTA Area -->
+      <div class="footer-cta-area">
+        <div>
+          <h3>Ready to grow your <span>Business</span>?</h3>
+          <p>Let's build a digital strategy that drives real results for you.</p>
+        </div>
+        <a href="contact.html" class="footer-cta-btn">
+          Get a Free Consultation <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <!-- Main Footer Grid -->
+      <div class="footer-grid">
+        
+        <!-- Column 1: Brand & Description -->
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="nex">NEX</span><span class="growth">GROWTH</span>
+            <div class="sub-text">DIGITAL AGENCY</div>
+          </div>
+          <p>Result-driven digital solutions to help your brand stand out, grow faster, and reach the right audience. We deliver measurable growth for businesses worldwide.</p>
+          <a href="case-studies.html" class="footer-cta-btn">
+          See Case Studies <i class="fas fa-arrow-right"></i>
+        </a>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+            <li><a href="services.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+            <li><a href="portfolio.html"><i class="fas fa-chevron-right"></i> Portfolio</a></li>
+            <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+            <li><a href="blog.html"><i class="fas fa-chevron-right"></i> Blog</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Our Services -->
+        <div>
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="services.html#seo"><i class="fas fa-chevron-right"></i> SEO Optimization</a></li>
+            <li><a href="services.html#web"><i class="fas fa-chevron-right"></i> Web Development</a></li>
+            <li><a href="services.html#social"><i class="fas fa-chevron-right"></i> Social Media Marketing</a></li>
+            <li><a href="services.html#branding"><i class="fas fa-chevron-right"></i> Branding & Design</a></li>
+            <li><a href="services.html#ppc"><i class="fas fa-chevron-right"></i> PPC Advertising</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact & Social -->
+        <div>
+          <h4>Get in Touch</h4>
+          
+          <div class="footer-contact-item">
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:info@nexgrowth.com">info@nexgrowth.com</a>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-phone-alt"></i>
+            <a href="tel:+1234567890">+1 (234) 567-890</a>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Digital City, USA</span>
+          </div>
+          
+          <!-- Social Icons (Security: target="_blank" & rel="noopener") -->
+          <div class="footer-socials">
+            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+
+      </div>
+      <!-- End Grid -->
+
+      <!-- Footer Bottom Bar -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 NexGrowth Digital Agency. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+   <!-- ✅ RECAPTCHA ENTERPRISE SCRIPT (Must load first) -->
+  <script src="https://www.google.com/recaptcha/enterprise.js?render=6Ld_0UUtAAAAAEp6HINTuMneIZwlrL0hPTCVlHvs" async defer></script>
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+
+  <!-- Scroll Reveal Animation Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const revealElements = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+
+            const grids = entry.target.querySelectorAll('.services-grid, .portfolio-grid, .case-grid');
+            grids.forEach(grid => {
+              grid.classList.add('active');
+              grid.querySelectorAll('.service-card-enhanced, .portfolio-card, .case-card').forEach(card => {
+                card.style.opacity = '1';
+              });
+            });
+
+            const ctaBtn = entry.target.querySelector('.btn-primary, .btn-cta-large');
+            if (ctaBtn) setTimeout(() => ctaBtn.classList.add('active-pulse'), 800);
+          }
+        });
+      }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+      revealElements.forEach(el => observer.observe(el));
+
+      setTimeout(() => {
+        document.querySelectorAll('.services-grid, .portfolio-grid, .case-grid').forEach(grid => {
+          if (grid.children.length > 0 && !grid.classList.contains('active')) {
+            grid.classList.add('active');
+          }
+        });
+      }, 3000);
+    });
+  </script>
+</body>
+</html>

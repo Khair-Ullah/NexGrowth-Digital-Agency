@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | NexGrowth</title>
+  <link rel="stylesheet" href="../frontend/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <h2><i class="fas fa-crown"></i> Admin Panel</h2>
+      <div class="sub">NexGrowth Digital Agency</div>
+    </div>
+    <ul>
+      <li class="active"><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+      <li><a href="pages/leads.html"><i class="fas fa-users"></i> Leads <span class="notif-badge" id="leadsBadge"></span></a></li>
+      <li><a href="pages/services.html"><i class="fas fa-concierge-bell"></i> Services</a></li>
+      <li><a href="pages/portfolio.html"><i class="fas fa-images"></i> Portfolio</a></li>
+      <li><a href="pages/testimonials.html"><i class="fas fa-comment-dots"></i> Testimonials</a></li>
+      <li><a href="pages/case-studies.html"><i class="fas fa-briefcase"></i> Case Studies</a></li>
+      <li><a href="pages/blogs.html"><i class="fas fa-blog"></i> Blogs</a></li>
+      <li><a href="pages/quotes.html"><i class="fas fa-quote-right"></i> Quotes <span class="notif-badge" id="quotesBadge"></span></a></li>
+      <li><a href="pages/notifications.html"><i class="fas fa-bell"></i> Notifications <span class="notif-badge" id="sidebarBadge"></span></a></li>
+    </ul>
+    <div class="sidebar-footer">v2.0 &bull; NexGrowth</div>
+  </aside>
+
+  <!-- Overlay -->
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <!-- Top Navbar -->
+  <nav class="top-navbar">
+    <div class="nav-left">
+      <button id="menuToggle" class="menu-btn"><i class="fas fa-bars"></i></button>
+      <div class="logo-text">
+        <span class="nex">NEX</span><span class="growth">GROWTH</span>
+        <div class="sub-text">DIGITAL AGENCY</div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-notif-wrap"><a href="pages/notifications.html"><i class="fas fa-bell"></i></a><span class="nav-notif-badge" id="notifNavBadge"></span></div>
+      <span class="admin-badge" id="dashDate"></span>
+      <span class="admin-badge"><i class="fas fa-user-shield"></i> Admin</span>
+      <button class="btn btn-sm btn-danger" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Welcome Banner -->
+    <div class="dash-welcome" id="dashWelcome">
+      <div class="dash-welcome-text">
+        <h2>Welcome back, Admin </h2>
+        <p>Here's what's happening across your agency today.</p>
+      </div>
+      <div class="dash-welcome-time" id="dashClock"></div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid" id="statsGrid"></div>
+
+    <!-- Charts Section -->
+    <div class="dash-charts-row dash-charts-single">
+      <!-- Main Line Chart -->
+      <div class="card dash-chart-card">
+        <div class="card-header">
+          <h3><i class="fas fa-chart-line"></i> Activity Overview</h3>
+          <div class="chart-tabs" id="chartTabs">
+            <button class="chart-tab active" data-range="daily">Daily</button>
+            <button class="chart-tab" data-range="weekly">Weekly</button>
+            <button class="chart-tab" data-range="monthly">Monthly</button>
+          </div>
+        </div>
+        <div class="card-body chart-body">
+          <canvas id="overviewChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leads & Quotes Trend -->
+    <div class="dash-charts-row">
+      <div class="card dash-chart-card">
+        <div class="card-header">
+          <h3><i class="fas fa-users"></i> Leads Trend</h3>
+          <div class="chart-tabs" id="leadsChartTabs">
+            <button class="chart-tab active" data-range="daily">Daily</button>
+            <button class="chart-tab" data-range="weekly">Weekly</button>
+            <button class="chart-tab" data-range="monthly">Monthly</button>
+          </div>
+        </div>
+        <div class="card-body chart-body">
+          <canvas id="leadsChart"></canvas>
+        </div>
+      </div>
+      <div class="card dash-chart-card">
+        <div class="card-header">
+          <h3><i class="fas fa-quote-right"></i> Quotes Trend</h3>
+          <div class="chart-tabs" id="quotesChartTabs">
+            <button class="chart-tab active" data-range="daily">Daily</button>
+            <button class="chart-tab" data-range="weekly">Weekly</button>
+            <button class="chart-tab" data-range="monthly">Monthly</button>
+          </div>
+        </div>
+        <div class="card-body chart-body">
+          <canvas id="quotesChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="dash-bottom-row">
+      <div class="card dash-activity-card">
+        <div class="card-header">
+          <h3><i class="fas fa-clock"></i> Recent Activity</h3>
+          <a href="pages/leads.html" class="btn btn-sm btn-outline">View All</a>
+        </div>
+        <div class="card-body">
+          <ul class="activity-list" id="activityList"></ul>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="/admin/js/admin-commen.js"></script>
+  <script src="/admin/js/dashboard.js"></script>
+  <script>
+    (function() {
+      var BASE = 'http://localhost:5000';
+      function pollAll() {
+        try {
+          var t = localStorage.getItem('adminToken');
+          if (!t) return;
+          var h = { 'Authorization': 'Bearer ' + t };
+          // Notifications
+          fetch(BASE + '/api/notifications/unread-count', { headers: h })
+            .then(function(r) { return r.json(); }).then(function(d) {
+              var sb = document.getElementById('sidebarBadge');
+              var nb = document.getElementById('notifNavBadge');
+              if (d.success && d.count > 0) {
+                if (sb) { sb.textContent = d.count; sb.style.display = 'inline'; }
+                if (nb) { nb.textContent = d.count; nb.style.display = 'inline'; }
+              } else {
+                if (sb) sb.style.display = 'none';
+                if (nb) nb.style.display = 'none';
+              }
+            }).catch(function(){});
+          // Leads
+          fetch(BASE + '/api/leads/count', { headers: h })
+            .then(function(r) { return r.json(); }).then(function(d) {
+              var lb = document.getElementById('leadsBadge');
+              if (lb && d.success && d.unread > 0) { lb.textContent = d.unread; lb.style.display = 'inline'; }
+              else if (lb) lb.style.display = 'none';
+            }).catch(function(){});
+          // Quotes
+          fetch(BASE + '/api/quote-requests/count', { headers: h })
+            .then(function(r) { return r.json(); }).then(function(d) {
+              var qb = document.getElementById('quotesBadge');
+              if (qb && d.success && d.unread > 0) { qb.textContent = d.unread; qb.style.display = 'inline'; }
+              else if (qb) qb.style.display = 'none';
+            }).catch(function(){});
+        } catch(e) {}
+      }
+      pollAll();
+      setInterval(pollAll, 30000);
+    })();
+  </script>
+</body>
+</html>
