@@ -282,7 +282,7 @@ GCP_PROJECT_ID=your_project_id
 GCP_API_KEY=your_api_key
 ```
 
-> ⚠️ **Security Warning:** 
+> 
 
 ### Database Setup
 
