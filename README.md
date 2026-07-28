@@ -282,7 +282,7 @@ GCP_PROJECT_ID=your_project_id
 GCP_API_KEY=your_api_key
 ```
 
-> ⚠️ **Security Warning:** Never commit your `.env` file. It is already included in `.gitignore`.
+> ⚠️ **Security Warning:** 
 
 ### Database Setup
 
@@ -430,18 +430,7 @@ Contributions are welcome! Please follow these steps:
    ```
 5. **Open** a Pull Request
 
-### Commit Convention
 
-Use clear, descriptive commit messages:
-- `feat:` — New feature
-- `fix:` — Bug fix
-- `docs:` — Documentation changes
-- `style:` — Code style changes
-- `refactor:` — Code refactoring
-- `test:` — Adding tests
-- `chore:` — Maintenance tasks
-
----
 
 ## 📄 License
 
