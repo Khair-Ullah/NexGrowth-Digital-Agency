@@ -13,6 +13,7 @@
   <a href="#-tech-stack">Tech Stack</a> •
   <a href="#-project-structure">Structure</a> •
   <a href="#-screenshots">Screenshots</a> •
+  <a href="#-demo">Demo</a> •
   <a href="#-getting-started">Getting Started</a> •
   <a href="#-api-reference">API</a> •
   <a href="#-contributing">Contributing</a>
@@ -28,6 +29,7 @@
 - [Tech Stack](#-tech-stack)
 - [Project Structure](#-project-structure)
 - [Screenshots](#-screenshots)
+- [Demo](#-demo)
 - [Getting Started](#-getting-started)
   - [Prerequisites](#prerequisites)
   - [Installation](#installation)
@@ -129,16 +131,27 @@ The platform consists of three main components:
 
 ## 📁 Project Structure
 
-```
-Hiding my project structure for security reasons
+> **Note:** The detailed project structure is intentionally omitted to protect the internal file organization. The project is split into three main components:
+
+- **`backend/`** — Express.js REST API, database models, and business logic
+- **`frontend/`** — Public-facing marketing website
+- **`admin/`** — Admin dashboard for managing content and leads
 
 ---
 
-## Demo
-https://www.awesomescreenshot.com/video/55222428?key=9e24f30fcd2a0a024675505a68418d9c
+## 🎥 Demo
+
+Watch the full walkthrough of the application here:
+
+<p align="center">
+  <a href="https://www.awesomescreenshot.com/video/55222428?key=9e24f30fcd2a0a024675505a68418d9c">
+    <img src="https://img.shields.io/badge/▶_Watch_the_Demo-000000?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Watch Demo"/>
+  </a>
+</p>
+
+---
 
 ## 📸 Screenshots
-screenshots are given below
 
 ### Homepage
 ![Homepage](screenshots/homepage.png)
@@ -182,7 +195,7 @@ Ensure you have the following installed:
 
 1. **Clone the repository**
    ```bash
-   https://github.com/Khair-Ullah/NexGrowth-Digital-Agency.git
+   git clone https://github.com/Khair-Ullah/NexGrowth-Digital-Agency.git
    cd digital-marketing-agency
    ```
 
@@ -220,8 +233,6 @@ EMAIL_PASS=your_app_password
 GCP_PROJECT_ID=your_project_id
 GCP_API_KEY=your_api_key
 ```
-
-> 
 
 ### Database Setup
 
@@ -382,7 +393,7 @@ This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) f
 **Khair Ullah** — Founder & Developer
 
 - 📧 Email: [ku332672@gmail.com](mailto:ku332672@gmail.com)
-- 🔗 GitHub: [Khair-Ullah](https://https://github.com/Khair-Ullah)
+- 🔗 GitHub: [Khair-Ullah](https://github.com/Khair-Ullah)
 
 **Haseen Ullah** — Co-Founder
 
