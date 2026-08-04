@@ -15,8 +15,7 @@
   <a href="#-screenshots">Screenshots</a> •
   <a href="#-demo">Demo</a> •
   <a href="#-getting-started">Getting Started</a> •
-  <a href="#-api-reference">API</a> •
-  <a href="#-contributing">Contributing</a>
+  <a href="#-license">License</a>
 </p>
 
 ---
@@ -33,12 +32,7 @@
 - [Getting Started](#-getting-started)
   - [Prerequisites](#prerequisites)
   - [Installation](#installation)
-  - [Environment Variables](#environment-variables)
-  - [Database Setup](#database-setup)
   - [Running the Application](#running-the-application)
-- [API Reference](#-api-reference)
-- [Admin Panel](#-admin-panel)
-- [Contributing](#-contributing)
 - [License](#-license)
 - [Contact](#-contact)
 
@@ -205,50 +199,7 @@ Ensure you have the following installed:
    npm install
    ```
 
-3. **Set up environment variables**
-   ```bash
-   cp .env.example .env
-   ```
-   Edit `.env` with your configuration (see [Environment Variables](#environment-variables)).
-
-### Environment Variables
-
-Create a `.env` file in the `backend/` directory:
-
-```env
-# Server
-PORT=5000
-
-# MongoDB
-MONGO_URI=mongodb://localhost:27017/agency_db
-
-# JWT Authentication
-JWT_SECRET=your_super_secret_key_here
-
-# Gmail SMTP (for sending emails)
-EMAIL_USER=your_email@gmail.com
-EMAIL_PASS=your_app_password
-
-# Google reCAPTCHA Enterprise (optional)
-GCP_PROJECT_ID=your_project_id
-GCP_API_KEY=your_api_key
-```
-
-### Database Setup
-
-1. **Start MongoDB**
-   ```bash
-   # If installed locally, MongoDB runs as a service
-   # Or start manually:
-   mongod --dbpath /path/to/data/directory
-   ```
-
-2. **Seed the database** (optional)
-   ```bash
-   # The seed data is in database/seed-data.json
-   # You can import it via MongoDB Compass or mongosh:
-   mongoimport --db agency_db --collection users --jsonArray database/seed-data.json
-   ```
+> **Note:** This is a closed-source/private project. The `.env` configuration, database setup, and internal credentials are intentionally not included in this repository.
 
 ### Running the Application
 
@@ -266,125 +217,14 @@ GCP_API_KEY=your_api_key
 
 3. **Access the admin panel**
    - Open `admin/index.html` with VS Code Live Server
-   - Default credentials: Check `database/seed-data.json` for seeded users
 
 ---
 
-## 📡 API Reference
+## ⚖️ License
 
-The backend API runs on `http://localhost:5000`.
+**© 2026 NexGrowth Digital Agency. All rights reserved.**
 
-### Authentication
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/auth/login` | Admin login |
-| POST | `/api/auth/register` | Register new admin |
-
-### Services
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/services` | Get all services |
-| GET | `/api/services/:id` | Get service by ID |
-| POST | `/api/services` | Create service (auth) |
-| PUT | `/api/services/:id` | Update service (auth) |
-| DELETE | `/api/services/:id` | Delete service (auth) |
-
-### Portfolio
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/portfolio` | Get all portfolio items |
-| GET | `/api/portfolio/:id` | Get portfolio by ID |
-| POST | `/api/portfolio` | Create portfolio (auth) |
-| PUT | `/api/portfolio/:id` | Update portfolio (auth) |
-| DELETE | `/api/portfolio/:id` | Delete portfolio (auth) |
-
-### Blog
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/blogs` | Get all blogs |
-| GET | `/api/blogs/:slug` | Get blog by slug |
-| POST | `/api/blogs` | Create blog (auth) |
-| PUT | `/api/blogs/:id` | Update blog (auth) |
-| DELETE | `/api/blogs/:id` | Delete blog (auth) |
-
-### Case Studies
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/case-studies` | Get all case studies |
-| GET | `/api/case-studies/:slug` | Get case study by slug |
-| POST | `/api/case-studies` | Create case study (auth) |
-| PUT | `/api/case-studies/:id` | Update case study (auth) |
-| DELETE | `/api/case-studies/:id` | Delete case study (auth) |
-
-### Testimonials
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/testimonials` | Get all testimonials |
-| POST | `/api/testimonials` | Create testimonial (auth) |
-| PUT | `/api/testimonials/:id` | Update testimonial (auth) |
-| DELETE | `/api/testimonials/:id` | Delete testimonial (auth) |
-
-### Contact & Quotes
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/contact` | Submit contact form |
-| GET | `/api/quotes` | Get all quotes (auth) |
-| POST | `/api/quotes` | Submit quote request |
-
-### Leads & Notifications
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/leads` | Get all leads (auth) |
-| PUT | `/api/leads/:id` | Update lead status (auth) |
-| GET | `/api/notifications` | Get notifications (auth) |
-
-### Stats
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/stats` | Get dashboard statistics (auth) |
-
----
-
-## 🔐 Admin Panel
-
-The admin panel provides a complete content management interface:
-
-- **Dashboard** — Overview with charts showing leads, quotes, and growth metrics
-- **Leads** — View and manage incoming leads with status tracking
-- **Services** — Full CRUD for service listings
-- **Portfolio** — Manage portfolio items with images
-- **Case Studies** — Create and edit case studies
-- **Blogs** — Write and publish blog posts
-- **Testimonials** — Manage client testimonials
-- **Quotes** — Review and respond to quote requests
-- **Notifications** — System notification management
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Please follow these steps:
-
-1. **Fork** the repository
-2. **Create** a feature branch
-   ```bash
-   git checkout -b feature/amazing-feature
-   ```
-3. **Commit** your changes
-   ```bash
-   git commit -m "Add amazing feature"
-   ```
-4. **Push** to the branch
-   ```bash
-   git push origin feature/amazing-feature
-   ```
-5. **Open** a Pull Request
-
-
-
-## 📄 License
-
-This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
+This is a proprietary, private project. No part of this repository may be copied, reproduced, modified, or redistributed without explicit written permission from the owner.
 
 ---
 
