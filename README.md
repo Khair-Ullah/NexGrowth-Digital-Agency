@@ -20,6 +20,7 @@
 
 ---
 
+
 ## 📋 Table of Contents
 
 - [About](#-about)
@@ -129,77 +130,15 @@ The platform consists of three main components:
 ## 📁 Project Structure
 
 ```
-digital-marketing-agency/
-├── admin/                    # Admin panel
-│   ├── css/                  # Admin styles (shared with frontend)
-│   ├── js/                   # Admin JavaScript modules
-│   │   ├── admin-commen.js   # Global utilities & auth
-│   │   ├── login.js          # Login handler
-│   │   ├── dashboard.js      # Dashboard analytics
-│   │   ├── leads.js          # Lead management
-│   │   ├── services.js       # Service CRUD
-│   │   ├── portfolio.js      # Portfolio management
-│   │   ├── blogs.js          # Blog management
-│   │   ├── case-studies.js   # Case study management
-│   │   ├── testimonials.js   # Testimonial management
-│   │   ├── quotes.js         # Quote request handling
-│   │   └── notifications.js  # Notification system
-│   ├── pages/                # Admin page templates
-│   └── index.html            # Admin login
-│
-├── backend/                  # REST API server
-│   ├── config/               # Configuration
-│   │   ├── db.js             # MongoDB connection
-│   │   └── env.js            # Environment config
-│   ├── controllers/          # Route handlers (12 controllers)
-│   ├── middleware/            # Custom middleware
-│   │   ├── authMiddleware.js  # JWT verification
-│   │   ├── errorMiddleware.js # Error handling
-│   │   ├── rateLimiter.js    # Rate limiting
-│   │   └── upload.js         # Multer config
-│   ├── models/               # Mongoose schemas (10 models)
-│   ├── routes/               # API routes (12 route files)
-│   ├── services/             # Business logic
-│   │   ├── emailService.js   # Nodemailer
-│   │   └── emailPoller.js    # IMAP polling
-│   ├── utils/                # Utilities
-│   │   ├── logger.js         # Audit logging
-│   │   └── validation.js     # XSS-safe validation
-│   ├── uploads/              # User uploaded files
-│   ├── logs/                 # Application logs
-│   ├── .env.example          # Environment template
-│   ├── package.json          # Dependencies
-│   └── server.js             # Entry point
-│
-├── database/                 # Database utilities
-│   └── seed-data.json        # Sample data for seeding
-│
-├── frontend/                 # Public website
-│   ├── css/                  # Stylesheets
-│   │   ├── style.css         # Main styles
-│   │   ├── variables.css     # CSS custom properties
-│   │   ├── responsive.css    # Media queries
-│   │   ├── animation.css     # Animations
-│   │   ├── profile-cards.css # Team cards
-│   │   └── admin.css         # Shared admin styles
-│   ├── images/               # Static images
-│   │   ├── logo.png          # Company logo
-│   │   ├── about.png         # About section
-│   │   └── ...               # Other assets
-│   ├── js/                   # Client-side scripts (16 files)
-│   ├── pages/                # HTML pages (14 pages)
-│   └── index.html            # Landing page
-│
-├── .gitignore                # Git ignore rules
-├── .vscode/                  # VS Code settings
-└── README.md                 # This file
-```
+Hiding my project structure for security reasons
 
 ---
 
-## 📸 Screenshots
+## Demo
+https://www.awesomescreenshot.com/video/55222428?key=9e24f30fcd2a0a024675505a68418d9c
 
-> Add your screenshots to the `screenshots/` folder and reference them below.
+## 📸 Screenshots
+screenshots are given below
 
 ### Homepage
 ![Homepage](screenshots/homepage.png)
